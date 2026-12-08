@@ -24,9 +24,11 @@
   }
 
   if (boton) {
+    boton.setAttribute("aria-pressed", temaActual() === "dark" ? "true" : "false");
     boton.addEventListener("click", function () {
       var nuevo = temaActual() === "dark" ? "light" : "dark";
       raiz.setAttribute("data-theme", nuevo);
+      boton.setAttribute("aria-pressed", nuevo === "dark" ? "true" : "false");
       try {
         localStorage.setItem("tema", nuevo);
       } catch (e) {}
